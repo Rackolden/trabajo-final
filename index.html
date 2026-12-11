@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turismo Perú | Explora destinos - Jóvenes y viajeros independientes</title>
+  <link rel="stylesheet" href="./estilos.css">
+</head>
+<body data-segment="jovenes">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">TP</span>
+        <div>
+          <p class="brand-name">Turismo Perú</p>
+          <p class="brand-tag">Datos turísticos ficticios de demostración</p>
+        </div>
+      </div>
+
+      <nav aria-label="Selección de perfil de viajero" class="segment-nav">
+        <a href="./index.html" class="segment-link active" aria-current="page">Jóvenes</a>
+        <a href="./familias.html" class="segment-link">Familias</a>
+        <a href="./adultos.html" class="segment-link">Adultos mayores</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <!-- Indicador de progreso del flujo de interacción (Visibilidad del estado del sistema) -->
+    <ol class="flow-steps" aria-label="Pasos de planificación">
+      <li class="step active" id="step-1">1. Elegir destino</li>
+      <li class="step" id="step-2">2. Personalizar</li>
+      <li class="step" id="step-3">3. Revisar y confirmar</li>
+    </ol>
+
+    <section class="section-intro">
+      <h1>Explora destinos</h1>
+      <p class="subtitle">Rutas dinámicas, presupuesto flexible y mapas sin conexión para viajeros independientes.</p>
+    </section>
+
+    <!-- Buscador y filtros (Principio de las elecciones + Clasificación múltiple) -->
+    <section class="panel" aria-labelledby="titulo-filtros-jovenes">
+      <h2 id="titulo-filtros-jovenes">Filtra tu próxima aventura</h2>
+      <form id="form-filtros-jovenes" class="filter-grid" novalidate>
+        <div class="form-group">
+          <label for="busqueda-jovenes">Buscar destino o región</label>
+          <input type="search" id="busqueda-jovenes" placeholder="Ej. Huaraz, Cusco, Máncora...">
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-precio">Presupuesto máximo diario (S/)</label>
+          <select id="filtro-precio">
+            <option value="todos">Todos los precios</option>
+            <option value="150">Hasta S/ 150 por día</option>
+            <option value="250">Hasta S/ 250 por día</option>
+            <option value="400">Hasta S/ 400 por día</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-interes">Interés principal</label>
+          <select id="filtro-interes">
+            <option value="todos">Todos los intereses</option>
+            <option value="aventura">Aventura y trekking</option>
+            <option value="cultura">Cultura e historia</option>
+            <option value="playa">Playa y surf</option>
+            <option value="naturaleza">Naturaleza y selva</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="btn-limpiar-jovenes" class="btn btn-secondary">Limpiar filtros</button>
+        </div>
+      </form>
+      <p id="estado-resultados-jovenes" class="status-text" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Tarjetas de destino -->
+    <section aria-labelledby="titulo-destinos-jovenes">
+      <h2 id="titulo-destinos-jovenes">Destinos recomendados</h2>
+      <div id="grid-destinos-jovenes" class="cards-grid"></div>
+    </section>
+
+    <!-- Funcionalidades específicas del segmento -->
+    <section class="panel" aria-labelledby="titulo-herramientas-jovenes">
+      <h2 id="titulo-herramientas-jovenes">Herramientas para tu ruta independiente</h2>
+      <div class="tools-grid">
+        <!-- Calculadora de presupuesto en soles -->
+        <div class="tool-box">
+          <h3>Calculadora de presupuesto (S/)</h3>
+          <p class="helper-text">Calcula el costo estimado según el destino seleccionado y tus días de estadía.</p>
+          <div class="form-group">
+            <label for="calc-dias">Días de viaje (1 a 30)</label>
+            <input type="number" id="calc-dias" min="1" max="30" value="3" required>
+            <span id="error-calc-dias" class="error-msg" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="calc-estilo">Estilo de alojamiento y comida</label>
+            <select id="calc-estilo">
+              <option value="1">Mochilero (Tarifa base x1.0)</option>
+              <option value="1.35">Estándar (Tarifa base x1.35)</option>
+              <option value="1.8">Confort (Tarifa base x1.8)</option>
+            </select>
+          </div>
+          <div class="budget-result" aria-live="polite">
+            <span>Destino base: <strong id="calc-destino-nombre">Ninguno seleccionado</strong></span>
+            <span>Total estimado: <strong id="calc-total">S/ 0.00</strong></span>
+          </div>
+        </div>
+
+        <!-- Descarga de mapas offline -->
+        <div class="tool-box">
+          <h3>Mapas sin conexión (Offline)</h3>
+          <p class="helper-text">Descarga una ficha de ruta y coordenadas en formato texto para usar sin internet.</p>
+          <p id="mapa-destino-actual" class="info-pill">Selecciona un destino para habilitar su mapa.</p>
+          <button type="button" id="btn-descargar-mapa" class="btn btn-secondary">Descargar mapa offline (.txt)</button>
+          <p id="estado-mapa" class="feedback-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asistencia mediante IA (Simulación identificada) -->
+    <section class="panel ai-panel" aria-labelledby="titulo-ia-jovenes">
+      <div class="ai-header">
+        <h2 id="titulo-ia-jovenes">Recomendador Inteligente de Rutas</h2>
+        <span class="badge-sim">Simulación de IA</span>
+      </div>
+      <p>Indica tu vibra de viaje para recibir una sugerencia personalizada simulada.</p>
+      <div class="ai-controls">
+        <label for="ia-preferencia-jovenes" class="sr-only">Preferencia de viaje</label>
+        <select id="ia-preferencia-jovenes">
+          <option value="adrenalina">Adrenalina y fotografía de montaña</option>
+          <option value="economico">Viaje económico y vida nocturna</option>
+          <option value="desconexion">Desconexión total en la naturaleza</option>
+        </select>
+        <button type="button" id="btn-ia-jovenes" class="btn btn-secondary">Consultar asistente IA</button>
+      </div>
+      <div id="respuesta-ia-jovenes" class="ai-response" role="region" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- Acción Principal y Revisión de Reserva (Control y libertad del usuario) -->
+    <section class="panel cta-panel" aria-labelledby="titulo-accion-jovenes">
+      <h2 id="titulo-accion-jovenes">Tu selección actual</h2>
+      <p id="resumen-previo-jovenes" class="selection-summary">Aún no has seleccionado un destino. Elige una tarjeta arriba para continuar.</p>
+      <div class="cta-actions">
+        <button type="button" id="btn-principal-jovenes" class="btn btn-primary btn-large">Reservar</button>
+      </div>
+    </section>
+
+    <!-- Modal / Panel de revisión y confirmación (Divulgación progresiva + Prevención de errores) -->
+    <section id="panel-confirmacion" class="panel confirm-panel" aria-labelledby="titulo-confirmacion" hidden>
+      <h2 id="titulo-confirmacion">Revisa y confirma tu reserva</h2>
+      <p class="helper-text">Verifica los detalles antes de confirmar. Puedes modificar tu selección en cualquier momento.</p>
+      <div id="detalle-confirmacion" class="confirm-details"></div>
+      <form id="form-confirmacion" novalidate>
+        <div class="form-group">
+          <label for="nombre-viajero">Nombre completo del titular</label>
+          <input type="text" id="nombre-viajero" placeholder="Ej. Camila Mendoza" required>
+          <span id="error-nombre-viajero" class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="confirm-buttons">
+          <button type="button" id="btn-modificar-plan" class="btn btn-secondary">Modificar selección</button>
+          <button type="submit" class="btn btn-primary">Confirmar reserva definitiva</button>
+        </div>
+      </form>
+      <div id="mensaje-final-reserva" class="success-box" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- Vistas secundarias de navegación inferior (Inicio, Viajes, Perfil) -->
+    <section id="vista-viajes" class="panel" aria-labelledby="titulo-mis-viajes" hidden>
+      <h2 id="titulo-mis-viajes">Mis viajes guardados y confirmados</h2>
+      <div id="lista-viajes-guardados"></div>
+    </section>
+
+    <section id="vista-perfil" class="panel" aria-labelledby="titulo-mi-perfil" hidden>
+      <h2 id="titulo-mi-perfil">Perfil del viajero</h2>
+      <p><strong>Segmento activo:</strong> Jóvenes y viajeros independientes</p>
+      <p><strong>Moneda predeterminada:</strong> Soles peruanos (S/)</p>
+      <p><strong>Aviso de demostración:</strong> Todos los precios, horarios y respuestas de IA son simulaciones educativas sin transacciones reales.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal de la aplicación">
+    <button type="button" class="bottom-nav-btn active" data-tab="inicio" aria-pressed="true">Inicio</button>
+    <button type="button" class="bottom-nav-btn" data-tab="viajes" aria-pressed="false">Viajes</button>
+    <button type="button" class="bottom-nav-btn" data-tab="perfil" aria-pressed="false">Perfil</button>
+  </nav>
+
+  <script src="./script.js"></script>
+</body>
+</html>

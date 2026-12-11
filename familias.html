@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turismo Perú | Viaja en familia - Familias con hijos pequeños</title>
+  <link rel="stylesheet" href="./estilos.css">
+</head>
+<body data-segment="familias">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">TP</span>
+        <div>
+          <p class="brand-name">Turismo Perú</p>
+          <p class="brand-tag">Datos turísticos ficticios de demostración</p>
+        </div>
+      </div>
+
+      <nav aria-label="Selección de perfil de viajero" class="segment-nav">
+        <a href="./index.html" class="segment-link">Jóvenes</a>
+        <a href="./familias.html" class="segment-link active" aria-current="page">Familias</a>
+        <a href="./adultos.html" class="segment-link">Adultos mayores</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <ol class="flow-steps" aria-label="Pasos de planificación familiar">
+      <li class="step active" id="step-1">1. Elegir destino familiar</li>
+      <li class="step" id="step-2">2. Armar itinerario</li>
+      <li class="step" id="step-3">3. Revisar y confirmar</li>
+    </ol>
+
+    <section class="section-intro">
+      <h1>Viaja en familia</h1>
+      <p class="subtitle">Destinos seguros, horarios flexibles y actividades adaptadas para niñas y niños pequeños.</p>
+    </section>
+
+    <!-- Buscador y filtros por edad y dificultad física -->
+    <section class="panel" aria-labelledby="titulo-filtros-familias">
+      <h2 id="titulo-filtros-familias">Busca destinos seguros para tus hijos</h2>
+      <form id="form-filtros-familias" class="filter-grid" novalidate>
+        <div class="form-group">
+          <label for="busqueda-familias">Buscar destino familiar</label>
+          <input type="search" id="busqueda-familias" placeholder="Ej. Paracas, Valle Sagrado, Oxapampa...">
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-edad">Edad recomendada de los niños</label>
+          <select id="filtro-edad">
+            <option value="todos">Todas las edades (0 a 12 años)</option>
+            <option value="0-3">Bebés y primera infancia (0 a 3 años)</option>
+            <option value="4-7">Niños pequeños (4 a 7 años)</option>
+            <option value="8-12">Niños mayores (8 a 12 años)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-dificultad">Dificultad física máxima</label>
+          <select id="filtro-dificultad">
+            <option value="todos">Cualquier nivel</option>
+            <option value="muy-baja">Muy baja (apto cochecitos)</option>
+            <option value="baja">Baja (caminatas cortas planas)</option>
+            <option value="moderada">Moderada (senderos suaves)</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="btn-limpiar-familias" class="btn btn-secondary">Limpiar filtros</button>
+        </div>
+      </form>
+      <p id="estado-resultados-familias" class="status-text" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Tarjetas de destino con información sobre restricciones y requisitos -->
+    <section aria-labelledby="titulo-destinos-familias">
+      <h2 id="titulo-destinos-familias">Destinos familiares disponibles</h2>
+      <div id="grid-destinos-familias" class="cards-grid"></div>
+    </section>
+
+    <!-- Planificador de itinerarios modificables -->
+    <section class="panel" aria-labelledby="titulo-planificador-familias">
+      <h2 id="titulo-planificador-familias">Planificador de itinerario familiar modificable</h2>
+      <p class="helper-text">Agrega, reordena o elimina actividades según los horarios de siesta y comida de tus hijos.</p>
+      
+      <div class="itinerary-builder">
+        <div class="form-group">
+          <label for="nueva-actividad-select">Agregar actividad recomendada al itinerario</label>
+          <div class="inline-control">
+            <select id="nueva-actividad-select">
+              <option value="Paseo en bote tranquilo (09:30 AM)">Paseo en bote tranquilo (09:30 AM)</option>
+              <option value="Visita a granja interactiva (11:00 AM)">Visita a granja interactiva (11:00 AM)</option>
+              <option value="Almuerzo familiar y descanso (01:00 PM)">Almuerzo familiar y descanso (01:00 PM)</option>
+              <option value="Taller de cerámica para niños (04:00 PM)">Taller de cerámica para niños (04:00 PM)</option>
+            </select>
+            <button type="button" id="btn-agregar-actividad" class="btn btn-secondary">Agregar</button>
+          </div>
+        </div>
+
+        <ul id="lista-itinerario-familiar" class="itinerary-list" aria-label="Actividades planificadas"></ul>
+      </div>
+    </section>
+
+    <!-- Simulación de IA para recomendar actividades familiares -->
+    <section class="panel ai-panel" aria-labelledby="titulo-ia-familias">
+      <div class="ai-header">
+        <h2 id="titulo-ia-familias">Asistente IA de Actividades Familiares</h2>
+        <span class="badge-sim">Simulación de IA</span>
+      </div>
+      <p>Obtén ideas de actividades según el clima y la energía de los pequeños.</p>
+      <div class="ai-controls">
+        <label for="ia-preferencia-familias" class="sr-only">Situación familiar</label>
+        <select id="ia-preferencia-familias">
+          <option value="animales">Contacto seguro con animales y naturaleza</option>
+          <option value="lluvia">Actividades bajo techo por clima lluvioso</option>
+          <option value="cochecito">Rutas 100% accesibles con cochecito de bebé</option>
+        </select>
+        <button type="button" id="btn-ia-familias" class="btn btn-secondary">Sugerir actividades IA</button>
+      </div>
+      <div id="respuesta-ia-familias" class="ai-response" role="region" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- Botón principal: Ver itinerario -->
+    <section class="panel cta-panel" aria-labelledby="titulo-accion-familias">
+      <h2 id="titulo-accion-familias">Resumen de tu viaje familiar</h2>
+      <p id="resumen-previo-familias" class="selection-summary">Selecciona un destino familiar para revisar tu itinerario completo.</p>
+      <div class="cta-actions">
+        <button type="button" id="btn-principal-familias" class="btn btn-primary btn-large">Ver itinerario</button>
+      </div>
+    </section>
+
+    <!-- Panel de revisión y confirmación -->
+    <section id="panel-confirmacion" class="panel confirm-panel" aria-labelledby="titulo-confirmacion" hidden>
+      <h2 id="titulo-confirmacion">Revisión del itinerario y reserva familiar</h2>
+      <p class="helper-text">Revisa los requisitos, edades y actividades antes de confirmar. Puedes volver a editar si lo deseas.</p>
+      <div id="detalle-confirmacion" class="confirm-details"></div>
+      <form id="form-confirmacion" novalidate>
+        <div class="form-group">
+          <label for="nombre-viajero">Nombre de la madre, padre o apoderado</label>
+          <input type="text" id="nombre-viajero" placeholder="Ej. Luis Ramírez" required>
+          <span id="error-nombre-viajero" class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="confirm-buttons">
+          <button type="button" id="btn-modificar-plan" class="btn btn-secondary">Modificar itinerario</button>
+          <button type="submit" class="btn btn-primary">Confirmar plan familiar</button>
+        </div>
+      </form>
+      <div id="mensaje-final-reserva" class="success-box" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- Vistas secundarias -->
+    <section id="vista-viajes" class="panel" aria-labelledby="titulo-mis-viajes" hidden>
+      <h2 id="titulo-mis-viajes">Itinerarios familiares confirmados</h2>
+      <div id="lista-viajes-guardados"></div>
+    </section>
+
+    <section id="vista-perfil" class="panel" aria-labelledby="titulo-mi-perfil" hidden>
+      <h2 id="titulo-mi-perfil">Perfil familiar</h2>
+      <p><strong>Segmento activo:</strong> Familias con hijos pequeños</p>
+      <p><strong>Prioridad de filtro:</strong> Seguridad infantil, requisitos médicos y baja dificultad.</p>
+      <p><strong>Aviso de demostración:</strong> Todos los datos turísticos y recomendaciones de IA son ficticios.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal de la aplicación">
+    <button type="button" class="bottom-nav-btn active" data-tab="inicio" aria-pressed="true">Inicio</button>
+    <button type="button" class="bottom-nav-btn" data-tab="viajes" aria-pressed="false">Viajes</button>
+    <button type="button" class="bottom-nav-btn" data-tab="perfil" aria-pressed="false">Perfil</button>
+  </nav>
+
+  <script src="./script.js"></script>
+</body>
+</html>

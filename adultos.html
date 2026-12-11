@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turismo Perú | Viaja con tranquilidad - Adultos mayores</title>
+  <link rel="stylesheet" href="./estilos.css">
+</head>
+<body data-segment="adultos" class="senior-mode">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">TP</span>
+        <div>
+          <p class="brand-name">Turismo Perú</p>
+          <p class="brand-tag">Datos turísticos ficticios de demostración</p>
+        </div>
+      </div>
+
+      <nav aria-label="Selección de perfil de viajero" class="segment-nav">
+        <a href="./index.html" class="segment-link">Jóvenes</a>
+        <a href="./familias.html" class="segment-link">Familias</a>
+        <a href="./adultos.html" class="segment-link active" aria-current="page">Adultos mayores</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container main-content">
+    <ol class="flow-steps" aria-label="Pasos sencillos de reserva">
+      <li class="step active" id="step-1">1. Elegir destino accesible</li>
+      <li class="step" id="step-2">2. Revisar comodidad</li>
+      <li class="step" id="step-3">3. Confirmar o pedir ayuda</li>
+    </ol>
+
+    <section class="section-intro">
+      <h1>Viaja con tranquilidad</h1>
+      <p class="subtitle">Textos claros, botones amplios, actividades sin esfuerzo físico y operadores certificados.</p>
+    </section>
+
+    <!-- Buscador y filtro de accesibilidad -->
+    <section class="panel" aria-labelledby="titulo-filtros-adultos">
+      <h2 id="titulo-filtros-adultos">Encuentra un destino cómodo y seguro</h2>
+      <form id="form-filtros-adultos" class="filter-grid" novalidate>
+        <div class="form-group">
+          <label for="busqueda-adultos">Escribir nombre del lugar</label>
+          <input type="search" id="busqueda-adultos" placeholder="Ej. Arequipa, Lima, Trujillo...">
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-accesibilidad">Facilidad de acceso</label>
+          <select id="filtro-accesibilidad">
+            <option value="todos">Todas las opciones accesibles</option>
+            <option value="rampas">Acceso completo con rampas y ascensor</option>
+            <option value="transporte-puerta">Transporte turístico puerta a puerta</option>
+            <option value="sin-altura">Baja altitud (sin soroche)</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="btn-limpiar-adultos" class="btn btn-secondary">Mostrar todos</button>
+        </div>
+      </form>
+      <p id="estado-resultados-adultos" class="status-text" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Tarjetas de destino con proveedores verificados y bajo esfuerzo físico -->
+    <section aria-labelledby="titulo-destinos-adultos">
+      <h2 id="titulo-destinos-adultos">Destinos de bajo esfuerzo físico</h2>
+      <div id="grid-destinos-adultos" class="cards-grid"></div>
+    </section>
+
+    <!-- Asistente de voz (Implementación Web Speech API con respaldo simulado claramente identificado) -->
+    <section class="panel ai-panel" aria-labelledby="titulo-voz-adultos">
+      <div class="ai-header">
+        <h2 id="titulo-voz-adultos">Asistente de Voz y Lectura Guiada</h2>
+        <span class="badge-sim" id="etiqueta-modo-voz">Voz del navegador / Simulación</span>
+      </div>
+      <p>Escucha las opciones en voz alta o activa el reconocimiento de voz para buscar sin escribir.</p>
+      <div class="voice-controls">
+        <button type="button" id="btn-leer-pantalla" class="btn btn-secondary">Escuchar resumen en voz alta</button>
+        <button type="button" id="btn-activar-microfono" class="btn btn-secondary">Hablar para buscar destino</button>
+      </div>
+      <p id="estado-voz-adultos" class="feedback-msg" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Asistencia mediante IA -->
+    <section class="panel ai-panel" aria-labelledby="titulo-ia-adultos">
+      <div class="ai-header">
+        <h2 id="titulo-ia-adultos">Consejero IA de Bienestar y Comodidad</h2>
+        <span class="badge-sim">Simulación de IA</span>
+      </div>
+      <p>Selecciona lo que más valoras en tu viaje para darte una recomendación tranquila.</p>
+      <div class="ai-controls">
+        <label for="ia-preferencia-adultos" class="sr-only">Prioridad de bienestar</label>
+        <select id="ia-preferencia-adultos">
+          <option value="descanso">Ritmo pausado y hoteles céntricos</option>
+          <option value="gastronomia">Gastronomía tradicional sin caminatas largas</option>
+          <option value="asistencia">Acompañamiento médico y guía permanente</option>
+        </select>
+        <button type="button" id="btn-ia-adultos" class="btn btn-secondary">Recibir recomendación IA</button>
+      </div>
+      <div id="respuesta-ia-adultos" class="ai-response" role="region" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- Botón principal: Solicitar ayuda -->
+    <section class="panel cta-panel" aria-labelledby="titulo-accion-adultos">
+      <h2 id="titulo-accion-adultos">¿Listo para continuar o necesitas asistencia?</h2>
+      <p id="resumen-previo-adultos" class="selection-summary">Elige un destino de la lista o presiona el botón naranja para recibir ayuda personalizada.</p>
+      <div class="cta-actions">
+        <button type="button" id="btn-principal-adultos" class="btn btn-primary btn-large">Solicitar ayuda</button>
+      </div>
+    </section>
+
+    <!-- Panel de revisión y solicitud de ayuda / reserva -->
+    <section id="panel-confirmacion" class="panel confirm-panel" aria-labelledby="titulo-confirmacion" hidden>
+      <h2 id="titulo-confirmacion">Revisa tu selección y solicita asistencia</h2>
+      <p class="helper-text">Un asesor verificado revisará tu solicitud contigo. Puedes cambiar tu destino si no estás conforme.</p>
+      <div id="detalle-confirmacion" class="confirm-details"></div>
+      <form id="form-confirmacion" novalidate>
+        <div class="form-group">
+          <label for="nombre-viajero">Su nombre y apellido</label>
+          <input type="text" id="nombre-viajero" placeholder="Ej. Elena Vargas" required>
+          <span id="error-nombre-viajero" class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="telefono-adulto">Teléfono de contacto (9 dígitos)</label>
+          <input type="tel" id="telefono-adulto" placeholder="Ej. 987654321" required>
+          <span id="error-telefono-adulto" class="error-msg" aria-live="polite"></span>
+        </div>
+        <div class="confirm-buttons">
+          <button type="button" id="btn-modificar-plan" class="btn btn-secondary">Cambiar destino</button>
+          <button type="submit" class="btn btn-primary">Confirmar solicitud de viaje</button>
+        </div>
+      </form>
+      <div id="mensaje-final-reserva" class="success-box" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <!-- Vistas secundarias -->
+    <section id="vista-viajes" class="panel" aria-labelledby="titulo-mis-viajes" hidden>
+      <h2 id="titulo-mis-viajes">Mis solicitudes y viajes tranquilos</h2>
+      <div id="lista-viajes-guardados"></div>
+    </section>
+
+    <section id="vista-perfil" class="panel" aria-labelledby="titulo-mi-perfil" hidden>
+      <h2 id="titulo-mi-perfil">Mi perfil accesible</h2>
+      <p><strong>Segmento activo:</strong> Adultos mayores</p>
+      <p><strong>Configuración visual:</strong> Tipografía ampliada, botones grandes y alto contraste.</p>
+      <p><strong>Aviso de demostración:</strong> Los proveedores verificados y respuestas de voz/IA son simulaciones educativas.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal de la aplicación">
+    <button type="button" class="bottom-nav-btn active" data-tab="inicio" aria-pressed="true">Inicio</button>
+    <button type="button" class="bottom-nav-btn" data-tab="viajes" aria-pressed="false">Viajes</button>
+    <button type="button" class="bottom-nav-btn" data-tab="perfil" aria-pressed="false">Perfil</button>
+  </nav>
+
+  <script src="./script.js"></script>
+</body>
+</html>
